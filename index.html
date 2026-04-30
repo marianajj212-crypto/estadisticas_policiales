@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mariana Jiménez">
+
+<title>Estadísticas policiales de Costa Rica 2025</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-ee531ec102d85ecbe4590edc30fe437b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#exploración-inicial-de-datos" id="toc-exploración-inicial-de-datos" class="nav-link" data-scroll-target="#exploración-inicial-de-datos">Exploración inicial de datos</a>
+  <ul class="collapse">
+  <li><a href="#estructura-de-los-datos" id="toc-estructura-de-los-datos" class="nav-link" data-scroll-target="#estructura-de-los-datos">Estructura de los datos</a></li>
+  </ul></li>
+  <li><a href="#análisis-de-datos" id="toc-análisis-de-datos" class="nav-link" data-scroll-target="#análisis-de-datos">Análisis de datos</a>
+  <ul class="collapse">
+  <li><a href="#cantidad-de-delitos-por-provincia" id="toc-cantidad-de-delitos-por-provincia" class="nav-link" data-scroll-target="#cantidad-de-delitos-por-provincia">Cantidad de delitos por provincia</a></li>
+  <li><a href="#cantidad-de-homicidios-por-provincia" id="toc-cantidad-de-homicidios-por-provincia" class="nav-link" data-scroll-target="#cantidad-de-homicidios-por-provincia">Cantidad de homicidios por provincia</a></li>
+  <li><a href="#cantidad-de-homicidios-por-provincia-cantón-y-distrito" id="toc-cantidad-de-homicidios-por-provincia-cantón-y-distrito" class="nav-link" data-scroll-target="#cantidad-de-homicidios-por-provincia-cantón-y-distrito">Cantidad de homicidios por provincia, cantón y distrito</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Estadísticas policiales de Costa Rica 2025</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mariana Jiménez </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción" class="level1">
+<h1>Introducción</h1>
+<p>Este documento muestra estadísticas policiales de Costa Rica para el año 2025.</p>
+</section>
+<section id="exploración-inicial-de-datos" class="level1">
+<h1>Exploración inicial de datos</h1>
+<section id="estructura-de-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-de-los-datos">Estructura de los datos</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mostrar-estructura-datos</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>estadisticas <span class="sc">|&gt;</span>  <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 43,364
+Columns: 12
+$ Delito       &lt;chr&gt; "ASALTO", "ASALTO", "ASALTO", "ASALTO", "ASALTO", "HURTO"…
+$ SubDelito    &lt;chr&gt; "ARMA BLANCA", "ARMA DE FUEGO", "ARMA DE FUEGO", "ARMA DE…
+$ Fecha        &lt;chr&gt; "12/28/2025", "12/28/2025", "12/28/2025", "12/28/2025", "…
+$ Hora         &lt;chr&gt; "21:00:00 - 23:59:59", "21:00:00 - 23:59:59", "21:00:00 -…
+$ Victima      &lt;chr&gt; "PERSONA", "PERSONA", "PERSONA", "PERSONA", "PERSONA", "P…
+$ SubVictima   &lt;chr&gt; "OTRO O INDETERMINADO [PERSONA]", "OTRO O INDETERMINADO […
+$ Edad         &lt;chr&gt; "Mayor de edad", "Desconocido", "Desconocido", "Mayor de …
+$ Sexo         &lt;chr&gt; "HOMBRE", "HOMBRE", "HOMBRE", "HOMBRE", "HOMBRE", "MUJER"…
+$ Nacionalidad &lt;chr&gt; "COSTA RICA", "Desconocido", "Desconocido", "NICARAGUA", …
+$ Provincia    &lt;chr&gt; "HEREDIA", "GUANACASTE", "GUANACASTE", "GUANACASTE", "CAR…
+$ Canton       &lt;chr&gt; "FLORES", "CARRILLO", "CARRILLO", "CARRILLO", "OREAMUNO",…
+$ Distrito     &lt;chr&gt; "SAN JOAQUIN", "FILADELFIA", "FILADELFIA", "FILADELFIA", …</code></pre>
+</div>
+</div>
+<p>##Muestra de los datos</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mostrar-estructura-datos</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#|code-fold: true</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>estadisticas <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">5</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 12%">
+<col style="width: 5%">
+<col style="width: 19%">
+<col style="width: 8%">
+<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 5%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Delito</th>
+<th style="text-align: left;">SubDelito</th>
+<th style="text-align: left;">Fecha</th>
+<th style="text-align: left;">Hora</th>
+<th style="text-align: left;">Victima</th>
+<th style="text-align: left;">SubVictima</th>
+<th style="text-align: left;">Edad</th>
+<th style="text-align: left;">Sexo</th>
+<th style="text-align: left;">Nacionalidad</th>
+<th style="text-align: left;">Provincia</th>
+<th style="text-align: left;">Canton</th>
+<th style="text-align: left;">Distrito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA BLANCA</td>
+<td style="text-align: left;">12/28/2025</td>
+<td style="text-align: left;">21:00:00 - 23:59:59</td>
+<td style="text-align: left;">PERSONA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO [PERSONA]</td>
+<td style="text-align: left;">Mayor de edad</td>
+<td style="text-align: left;">HOMBRE</td>
+<td style="text-align: left;">COSTA RICA</td>
+<td style="text-align: left;">HEREDIA</td>
+<td style="text-align: left;">FLORES</td>
+<td style="text-align: left;">SAN JOAQUIN</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA DE FUEGO</td>
+<td style="text-align: left;">12/28/2025</td>
+<td style="text-align: left;">21:00:00 - 23:59:59</td>
+<td style="text-align: left;">PERSONA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO [PERSONA]</td>
+<td style="text-align: left;">Desconocido</td>
+<td style="text-align: left;">HOMBRE</td>
+<td style="text-align: left;">Desconocido</td>
+<td style="text-align: left;">GUANACASTE</td>
+<td style="text-align: left;">CARRILLO</td>
+<td style="text-align: left;">FILADELFIA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA DE FUEGO</td>
+<td style="text-align: left;">12/28/2025</td>
+<td style="text-align: left;">21:00:00 - 23:59:59</td>
+<td style="text-align: left;">PERSONA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO [PERSONA]</td>
+<td style="text-align: left;">Desconocido</td>
+<td style="text-align: left;">HOMBRE</td>
+<td style="text-align: left;">Desconocido</td>
+<td style="text-align: left;">GUANACASTE</td>
+<td style="text-align: left;">CARRILLO</td>
+<td style="text-align: left;">FILADELFIA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA DE FUEGO</td>
+<td style="text-align: left;">12/28/2025</td>
+<td style="text-align: left;">21:00:00 - 23:59:59</td>
+<td style="text-align: left;">PERSONA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO [PERSONA]</td>
+<td style="text-align: left;">Mayor de edad</td>
+<td style="text-align: left;">HOMBRE</td>
+<td style="text-align: left;">NICARAGUA</td>
+<td style="text-align: left;">GUANACASTE</td>
+<td style="text-align: left;">CARRILLO</td>
+<td style="text-align: left;">FILADELFIA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA DE FUEGO</td>
+<td style="text-align: left;">12/28/2025</td>
+<td style="text-align: left;">21:00:00 - 23:59:59</td>
+<td style="text-align: left;">PERSONA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO [PERSONA]</td>
+<td style="text-align: left;">Mayor de edad</td>
+<td style="text-align: left;">HOMBRE</td>
+<td style="text-align: left;">COSTA RICA</td>
+<td style="text-align: left;">CARTAGO</td>
+<td style="text-align: left;">OREAMUNO</td>
+<td style="text-align: left;">SAN RAFAEL</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="análisis-de-datos" class="level1">
+<h1>Análisis de datos</h1>
+<p>##Conteo de los tipos de delito</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#estadisticas |&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a> <span class="co"># group_by(Delito) |&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a> <span class="co"># summarise(n= n ()) |&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a> <span class="co"># arrange(desc(n))|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a> <span class="co"># kable()</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mostrar-estructura-datos</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#|code-fold: true</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>estadisticas <span class="sc">|&gt;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(Delito, SubDelito) <span class="sc">|&gt;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">arrange</span> (Delito, SubDelito)<span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span> ()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 60%">
+<col style="width: 3%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Delito</th>
+<th style="text-align: left;">SubDelito</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA BLANCA</td>
+<td style="text-align: right;">1935</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA CONTUNDENTE</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARMA DE FUEGO</td>
+<td style="text-align: right;">3336</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">ARREBATO</td>
+<td style="text-align: right;">1328</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">CANDADO CHINO</td>
+<td style="text-align: right;">255</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">GOLPES</td>
+<td style="text-align: right;">850</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">INMOVILIZACION</td>
+<td style="text-align: right;">219</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">INTIMIDACION VERBAL</td>
+<td style="text-align: right;">480</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: left;">USO DE GAS</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS AMBIENTALES</td>
+<td style="text-align: left;">LEY DE CONSERVACIÓN DE LA VIDA SILVESTRE</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS AMBIENTALES</td>
+<td style="text-align: left;">LEY DE GESTIÓN INTEGRAL DE RESIDUOS</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS AMBIENTALES</td>
+<td style="text-align: left;">LEY DE PESCA Y ACUICULTURA</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS AMBIENTALES</td>
+<td style="text-align: left;">LEY FORESTAL</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS AMBIENTALES</td>
+<td style="text-align: left;">USURPACIÓN DE AGUAS</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA EL AMBITO DE LA INTIMIDAD</td>
+<td style="text-align: left;">VIOLACION DE DOMICILIO</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA EL AMBITO DE LA INTIMIDAD</td>
+<td style="text-align: left;">VIOLACION DE SECRETOS</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA EL HONOR</td>
+<td style="text-align: left;">INJURIA, CALUMNIA, DIFAMACION</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA ADMINISTRACION DE JUSTICIA</td>
+<td style="text-align: left;">ENCUBRIMIENTO Y DIVULGACION DE INFORMACION CONFIDENCIAL</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA ADMINISTRACION DE JUSTICIA</td>
+<td style="text-align: left;">FALSAS ACUSACIONES</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA ADMINISTRACION DE JUSTICIA</td>
+<td style="text-align: left;">FALSO TESTIMONIO Y SOBORNO DE TESTIGO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA AUTORIDAD PUBLICA</td>
+<td style="text-align: left;">AMENAZA A UN FUNCIONARIO PUBLICO</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA AUTORIDAD PUBLICA</td>
+<td style="text-align: left;">DESOBEDIENCIA</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA AUTORIDAD PUBLICA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA AUTORIDAD PUBLICA</td>
+<td style="text-align: left;">RESISTENCIA</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA AUTORIDAD PUBLICA</td>
+<td style="text-align: left;">USURPACION DE AUTORIDAD</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA BUENA FE DELOS NEGOCIOS</td>
+<td style="text-align: left;">USURA Y AGIOTAJE</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA FAMILIA</td>
+<td style="text-align: left;">ATENTADOS CONTRA LA FILIACION Y EL ESTADO CIVIL</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA FAMILIA</td>
+<td style="text-align: left;">INCUMPLIMIENTO DE DEBERES FAMILIARES</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA FAMILIA</td>
+<td style="text-align: left;">PROTECCION DE MENORES E INAPACES</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA FAMILIA</td>
+<td style="text-align: left;">SUSTRACCION DE PERSONA MENOR O INCAPAZ Y CUIDO LEGAL DE MENORES SUJETOS A ADOPCION</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA FAMILIA</td>
+<td style="text-align: left;">VIOLENCIA DOMESTICA</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA FE PUBLICA</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA LIBERTAD</td>
+<td style="text-align: left;">DELITOS CONTRA LA LIBERTAD DE DETERMINACION</td>
+<td style="text-align: right;">393</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA LIBERTAD</td>
+<td style="text-align: left;">DELITOS CONTRA LA LIBERTAD INDIVIDUAL</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: right;">667</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: right;">960</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: right;">811</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">ROBO DE GANADO</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: right;">331</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA SEGURIDAD COMUN</td>
+<td style="text-align: left;">DELITOS CONTRA EL AMBIENTE</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA SEGURIDAD COMUN</td>
+<td style="text-align: left;">DELITOS CONTRA LA SALUD PUBLICA</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA SEGURIDAD COMUN</td>
+<td style="text-align: left;">INCENDIOS Y OTROS ESTRAGOS</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA TRANQUILIDAD PUBLICA</td>
+<td style="text-align: left;">APOLOGIA DEL DELITO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">ABANDONO DE PERSONAS</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">ABORTO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">AGRESION</td>
+<td style="text-align: right;">277</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">HOMICIDIO CULPOSO</td>
+<td style="text-align: right;">63</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">LESIONES</td>
+<td style="text-align: right;">194</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">MUERTE ACCIDENTAL</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">MUERTE INDETERMINADA</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">MUERTE NATURAL</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LA VIDA</td>
+<td style="text-align: left;">SUICIDIO</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LOS DEBERES DE LA FUNCION PUBLICA</td>
+<td style="text-align: left;">ABUSO DE AUTORIDAD</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS CONTRA LOS DEBERES DE LA FUNCION PUBLICA</td>
+<td style="text-align: left;">CORRUPCION DE FUNCIONARIOS</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS CONTRA LOS DEBERES DE LA FUNCION PUBLICA</td>
+<td style="text-align: left;">PECULADO Y MALVERSACION</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">DIFUSION DE INFORMACION FALSA</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">ESPIONAJE INFORMATICO</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">ESTAFA INFORMATICA</td>
+<td style="text-align: right;">302</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">FACILITACION DE DELITO INFORMATICO</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">INSTALACION O PROPAGACION DE PROGRAMAS INFORMATICOS MALICIOSOS</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">SABOTAJE INFORMATICO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">SEDUCCION O ENCUENTRO CON MENORES POR MEDIOS ELECTRONICOS</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">SUPLANTACION DE IDENTIDAD</td>
+<td style="text-align: right;">207</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS INFORMATICOS</td>
+<td style="text-align: left;">SUPLANTACION DE PAGINAS ELECTRONICAS</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DELITOS SEXUALES</td>
+<td style="text-align: left;">CORRUPCION, PROXENETISMO,RUFIANERIA</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DELITOS SEXUALES</td>
+<td style="text-align: left;">VIOLACION, ESTUPRO Y ABUSO DESHONESTO</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ESTAFAS Y OTRAS DEFRAUDACIONES</td>
+<td style="text-align: left;">ESTAFA</td>
+<td style="text-align: right;">459</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ESTAFAS Y OTRAS DEFRAUDACIONES</td>
+<td style="text-align: left;">FRAUDE</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ESTAFAS Y OTRAS DEFRAUDACIONES</td>
+<td style="text-align: left;">TIMOS</td>
+<td style="text-align: right;">842</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">AJUSTE DE CUENTAS/VENGANZA</td>
+<td style="text-align: right;">416</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">DISCUSION/RIÑA</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">FEMICIDIO</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">NO DETERMINADO</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">116</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">POR LA COMISION DE OTRO DELITO</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">PROFESIONAL</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">REPELIENDO ACTIVIDAD CRIMINAL</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HOMICIDIO</td>
+<td style="text-align: left;">VIOLENCIA DOMESTICA</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">ARDID PREVIO/DISTRACCION</td>
+<td style="text-align: right;">371</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">CARTERISTA</td>
+<td style="text-align: right;">2419</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">CON LLAVE</td>
+<td style="text-align: right;">312</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">GANZUA/VARILLA</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">489</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">POR CONFIANZA</td>
+<td style="text-align: right;">1296</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">POR DESCUIDO</td>
+<td style="text-align: right;">6519</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">PROGRESIVOS</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">RETIRO DE CAJERO AUTOMATICO</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HURTO</td>
+<td style="text-align: left;">USO DE SOMNIFERO</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INFRACCION A LA LEY DE BIENESTAR ANIMAL</td>
+<td style="text-align: left;">CRUELDAD CONTRA LOS ANIMALES</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">INFRACCION A LA LEY DE BIENESTAR ANIMAL</td>
+<td style="text-align: left;">MALTRATO DE ANIMALES</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INFRACCION A LA LEY DE BIENESTAR ANIMAL</td>
+<td style="text-align: left;">MUERTE DEL ANIMAL</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">INFRACCION A LA LEY DE BIENESTAR ANIMAL</td>
+<td style="text-align: left;">PELEA ENTRE ANIMALES</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INFRACCION A LA LEY DE PSICOTROPICOS</td>
+<td style="text-align: left;">LEGITIMACION DE CAPITALES O LAVADO DE DINERO</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">INFRACCION A LA LEY DE PSICOTROPICOS</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INFRACCION A LA LEY DE PSICOTROPICOS</td>
+<td style="text-align: left;">TRAFICO NACIONAL DE DROGAS</td>
+<td style="text-align: right;">91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LEY CONTRA EL ACOSO SEXUAL CALLEJERO</td>
+<td style="text-align: left;">LEY CONTRA EL ACOSO SEXUAL CALLEJERO</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NO DELITO</td>
+<td style="text-align: left;">DESAPARICION DE MAYOR</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NO DELITO</td>
+<td style="text-align: left;">DESAPARICION DE MENOR</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OTROS DELITOS</td>
+<td style="text-align: left;">INFRACCION LEY PATRIMONIO ARQUEOLOGICO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OTROS DELITOS</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">179</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OTROS DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">ADMINISTRACION FRAUDULENTA Y APROPIACIONES INDEBIDAS</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OTROS DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">DAÑOS</td>
+<td style="text-align: right;">194</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OTROS DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">EXTORSIONES</td>
+<td style="text-align: right;">231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OTROS DELITOS CONTRA LA PROPIEDAD</td>
+<td style="text-align: left;">USURPACIONES</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">BOQUETE</td>
+<td style="text-align: right;">769</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">CORTA CANDADOS</td>
+<td style="text-align: right;">392</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">ESCALAMIENTO</td>
+<td style="text-align: right;">815</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">FORZADURA</td>
+<td style="text-align: right;">3742</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">320</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">QUITAN CELOSIAS</td>
+<td style="text-align: right;">234</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO</td>
+<td style="text-align: left;">RUPTURA VENTANA</td>
+<td style="text-align: right;">449</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">ARDID PREVIO</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">ASALTO</td>
+<td style="text-align: right;">986</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">COCHERAZO</td>
+<td style="text-align: right;">639</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">DESCUIDO</td>
+<td style="text-align: right;">2465</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">195</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ROBO DE VEHICULO</td>
+<td style="text-align: left;">POR CONFIANZA</td>
+<td style="text-align: right;">290</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TACHA DE VEHICULO</td>
+<td style="text-align: left;">TACHA DE VEHICULO</td>
+<td style="text-align: right;">3768</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRATA DE PERSONAS</td>
+<td style="text-align: left;">OTRO O INDETERMINADO</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TRATA DE PERSONAS</td>
+<td style="text-align: left;">TRATA SEXUAL</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="cantidad-de-delitos-por-provincia" class="level2">
+<h2 class="anchored" data-anchor-id="cantidad-de-delitos-por-provincia">Cantidad de delitos por provincia</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mostrar-estructura-datos</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#|code-fold: true</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>estadisticas <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Provincia)  <span class="sc">|&gt;</span> </span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span> (<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Provincia</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: right;">16964</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ALAJUELA</td>
+<td style="text-align: right;">6671</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: right;">5236</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GUANACASTE</td>
+<td style="text-align: right;">3923</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: right;">3765</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HEREDIA</td>
+<td style="text-align: right;">3601</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CARTAGO</td>
+<td style="text-align: right;">3190</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DESCONOCIDO</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cantidad-de-homicidios-por-provincia" class="level2">
+<h2 class="anchored" data-anchor-id="cantidad-de-homicidios-por-provincia">Cantidad de homicidios por provincia</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mostrar-estructura-datos</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#|code-fold: true</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>estadisticas <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Delito <span class="sc">==</span> <span class="st">"HOMICIDIO"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Provincia)  <span class="sc">|&gt;</span> </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span> (<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Provincia</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: right;">224</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: right;">149</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ALAJUELA</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GUANACASTE</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CARTAGO</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HEREDIA</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cantidad-de-homicidios-por-provincia-cantón-y-distrito" class="level2">
+<h2 class="anchored" data-anchor-id="cantidad-de-homicidios-por-provincia-cantón-y-distrito">Cantidad de homicidios por provincia, cantón y distrito</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mostrar-estructura-datos</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#|code-fold: true</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>estadisticas <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Delito <span class="sc">==</span> <span class="st">"HOMICIDIO"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Provincia, Canton, Distrito )  <span class="sc">|&gt;</span> </span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span> (<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span> <span class="dv">20</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Provincia</th>
+<th style="text-align: left;">Canton</th>
+<th style="text-align: left;">Distrito</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">HATILLO</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">PAVAS</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">QUEPOS</td>
+<td style="text-align: left;">QUEPOS</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">CHACARITA</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">MATINA</td>
+<td style="text-align: left;">CARRANDI</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">BARRANCA</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">ALAJUELITA</td>
+<td style="text-align: left;">SAN FELIPE</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">PARRITA</td>
+<td style="text-align: left;">PARRITA</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">MERCED</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">ALAJUELITA</td>
+<td style="text-align: left;">CONCEPCION</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN SEBASTIAN</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HEREDIA</td>
+<td style="text-align: left;">HEREDIA</td>
+<td style="text-align: left;">SAN FRANCISCO</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">GUACIMO</td>
+<td style="text-align: left;">GUACIMO</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">RIO BLANCO</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIMON</td>
+<td style="text-align: left;">SIQUIRRES</td>
+<td style="text-align: left;">SIQUIRRES</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">HOSPITAL</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ALAJUELA</td>
+<td style="text-align: left;">ALAJUELA</td>
+<td style="text-align: left;">SAN RAFAEL</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PUNTARENAS</td>
+<td style="text-align: left;">GARABITO</td>
+<td style="text-align: left;">JACO</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">SAN JOSE</td>
+<td style="text-align: left;">URUCA</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
